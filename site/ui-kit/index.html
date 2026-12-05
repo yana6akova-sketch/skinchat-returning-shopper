@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EEF0F4">
+<title>UI kit · Skin.Chat returning shopper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* Page layout only. The colour values come from the prototype's own styles.css. */
+  html, body { height: auto; }
+  body { background: #EEF0F4; }
+  .kit { max-width: 1120px; margin: 0 auto; padding: 20px 16px 80px; }
+  /* Back: a round button, left of the content on wide screens */
+  .back { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(27, 31, 38, .06); transition: background .15s; }
+  .back:hover { background: #F5F7FE; }
+  .back svg { width: 20px; height: 20px; }
+  @media (min-width: 1290px) { .kit-nav { position: fixed; z-index: 5; top: 24px; left: calc(50% - 560px - 60px); } .kit-head { margin-top: 4px; } }
+  .kit-head { margin: 28px 0 8px; }
+  .kit h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.025em; font-weight: 600; }
+  .kit-lede { margin-top: 10px; max-width: 640px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .kit h2 { margin: 48px 0 16px; font-size: 22px; letter-spacing: -.015em; font-weight: 600; }
+  .kit h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+  .kit code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .group + .group { margin-top: 28px; }
+  /* Palette: colour blocks with the name and value under each */
+  .pal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px 8px; }
+  .sw i { display: block; height: 88px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(27, 31, 38, .08); }
+  .sw b { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 600; }
+  .sw code { display: block; margin-top: 2px; font-size: 11.5px; word-break: break-word; }
+  .type { padding: 8px 20px; border-radius: 24px; background: #fff; }
+  .type > div { display: grid; grid-template-columns: 240px 1fr; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tk b { display: block; font-size: 13.5px; font-weight: 600; }
+  .tk code { display: block; margin-top: 2px; font-size: 11.5px; }
+  .type > div:first-child { border-top: 0; }
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .logo-card { margin: 0; }
+  .logo-card .plate { display: grid; place-items: center; height: 160px; border-radius: 24px; background: #fff; }
+  .logo-card .plate img { max-width: 60%; max-height: 40px; }
+  .logo-card .plate img.mark { max-height: 72px; border-radius: 16px; }
+  .logo-card figcaption, .photo figcaption { margin: 10px 4px 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .logo-card figcaption b, .photo figcaption b { display: block; color: var(--ink); font-size: 14px; font-weight: 600; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 16px; }
+  .photo { margin: 0; }
+  .photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 24px; background: var(--widget); }
+  @media (max-width: 900px) { .pal { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    .kit h1 { font-size: 32px; }
+    .pal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sw i { height: 64px; border-radius: 12px; }
+    .type > div { grid-template-columns: 1fr; gap: 6px; }
+    .photos { grid-template-columns: 1fr 1fr; gap: 20px 10px; }
+    .photo img { border-radius: 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="kit">
+  <nav class="kit-nav"><a class="back" href="../working-with-claude.html" aria-label="Back to Working with Claude" title="Working with Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 5.5L4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+  <header class="kit-head">
+    <h1>UI kit</h1>
+    <p class="kit-lede">Taken from skin.chat before designing: colours, type and logos. The chat is the same for every brand; only the accent colours change to the brand’s. Below, the photos used in each scenario of the prototype.</p>
+  </header>
+
+  <section>
+    <h2>Colours</h2>
+    <div class="group">
+      <h3>Text and surfaces</h3>
+      <div class="pal">
+        <div class="sw"><i style="background: var(--ink)"></i><b>Ink</b><code data-var="--ink"></code></div>
+        <div class="sw"><i style="background: var(--muted)"></i><b>Muted</b><code data-var="--muted"></code></div>
+        <div class="sw"><i style="background: var(--faint)"></i><b>Faint</b><code data-var="--faint"></code></div>
+        <div class="sw"><i style="background: var(--line)"></i><b>Line</b><code data-var="--line"></code></div>
+        <div class="sw"><i style="background: var(--soft)"></i><b>Soft</b><code data-var="--soft"></code></div>
+        <div class="sw"><i style="background: #fff"></i><b>White</b><code>#FFFFFF</code></div>
+      </div>
+    </div>
+    <div class="group">
+      <h3>Accents · Skin.Chat</h3>
+      <div class="pal">
+        <div class="sw"><i style="background: var(--blue)"></i><b>Accent</b><code data-var="--blue"></code></div>
+        <div class="sw"><i style="background: var(--black)"></i><b>Button</b><code data-var="--black"></code></div>
+        <div class="sw"><i style="background: var(--blue-soft)"></i><b>Accent soft</b><code data-var="--blue-soft"></code></div>
+        <div class="sw"><i style="background: var(--portrait)"></i><b>Portrait</b><code data-var="--portrait"></code></div>
+        <div class="sw"><i style="background: var(--widget)"></i><b>Widget</b><code data-var="--widget"></code></div>
+        <div class="sw"><i style="background: var(--chip)"></i><b>Chip</b><code>#5784FF, 12% to 6%</code></div>
+      </div>
+    </div>
+    <div class="group brand">
+      <h3>Accents · Pascaud</h3>
+      <div class="pal">
+        <div class="sw"><i style="background: var(--blue)"></i><b>Accent</b><code data-var="--blue"></code></div>
+        <div class="sw"><i style="background: var(--black)"></i><b>Button</b><code data-var="--black"></code></div>
+        <div class="sw"><i style="background: var(--blue-soft)"></i><b>Accent soft</b><code data-var="--blue-soft"></code></div>
+        <div class="sw"><i style="background: var(--portrait)"></i><b>Portrait</b><code data-var="--portrait"></code></div>
+        <div class="sw"><i style="background: var(--widget)"></i><b>Widget</b><code data-var="--widget"></code></div>
+        <div class="sw"><i style="background: var(--chip)"></i><b>Chip</b><code>#AFA6CC, 24% to 14%</code></div>
+      </div>
+    </div>
+    <div class="group">
+      <h3>Results</h3>
+      <div class="pal">
+        <div class="sw"><i style="background: var(--better)"></i><b>Better</b><code data-var="--better"></code></div>
+        <div class="sw"><i style="background: var(--better-soft)"></i><b>Better soft</b><code data-var="--better-soft"></code></div>
+        <div class="sw"><i style="background: var(--steady)"></i><b>Steady</b><code data-var="--steady"></code></div>
+        <div class="sw"><i style="background: var(--steady-soft)"></i><b>Steady soft</b><code data-var="--steady-soft"></code></div>
+        <div class="sw"><i style="background: var(--lower)"></i><b>Lower</b><code data-var="--lower"></code></div>
+        <div class="sw"><i style="background: var(--lower-soft)"></i><b>Lower soft</b><code data-var="--lower-soft"></code></div>
+      </div>
+    </div>
+    <div class="group">
+      <h3>Zones on the photos · every brand</h3>
+      <div class="pal">
+        <div class="sw"><i style="background: var(--zone-redness)"></i><b>Redness</b><code data-var="--zone-redness"></code></div>
+        <div class="sw"><i style="background: var(--zone-hydration)"></i><b>Hydration</b><code data-var="--zone-hydration"></code></div>
+        <div class="sw"><i style="background: var(--zone-eye)"></i><b>Eye area</b><code data-var="--zone-eye"></code></div>
+        <div class="sw"><i style="background: var(--zone-lines)"></i><b>Lines, spots</b><code data-var="--zone-lines"></code></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <div class="type">
+      <div><span class="tk"><b>Screen title</b><code>Inter 30 · 600</code></span><span style="font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1">Week 4 of 12</span></div>
+      <div><span class="tk"><b>Card title</b><code>Inter 16 · 500</code></span><span style="font-size:16px;font-weight:500;letter-spacing:-.01em">What I remember</span></div>
+      <div><span class="tk"><b>Chat text</b><code>Inter 15 / 22.5 · 400</code></span><span style="font-size:15px;line-height:22.5px">Wondering if it’s working? A before and after shows what the mirror can’t.</span></div>
+      <div><span class="tk"><b>Button</b><code>Inter 14 · 500</code></span><span style="font-size:14px;font-weight:500">Take a photo</span></div>
+      <div><span class="tk"><b>Tag, caption</b><code>Inter 12.5 · 400</code></span><span style="font-size:12.5px;color:var(--muted)">Bought Nov 14</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Logos</h2>
+    <div class="logos">
+      <figure class="logo-card">
+        <div class="plate"><img src="../assets/skinchat-logo.svg" alt="Skin.Chat"></div>
+        <figcaption><b>Skin.Chat</b></figcaption>
+      </figure>
+      <figure class="logo-card">
+        <div class="plate"><img src="../assets/brand/pascaud-logo.png" alt="Pascaud"></div>
+        <figcaption><b>Brand logo</b></figcaption>
+      </figure>
+      <figure class="logo-card">
+        <div class="plate"><img class="mark" src="../assets/brand/pascaud-mark.jpg" alt="Pascaud icon"></div>
+        <figcaption><b>Brand icon</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Photos by scenario</h2>
+    <div class="photos">
+      <figure class="photo">
+        <img src="../assets/face-then.jpg" alt="Nov 14 photo">
+        <figcaption><b>Nov 14, first analysis</b>The starting point: red cheeks and nose, dull, dry skin.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../assets/face-promo.jpg" alt="Brand banner">
+        <figcaption><b>Brand banner</b>The cosmetics banner at the top of the WhatsApp message and the email.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../assets/face-better.jpg" alt="Better">
+        <figcaption><b>Dec 12, Better</b>Calmer skin: less redness, more hydration.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../assets/face-steady.jpg" alt="Steady">
+        <figcaption><b>Dec 12, Steady</b>About the same, normal at week 4.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../assets/face-lower.jpg" alt="Worse">
+        <figcaption><b>Dec 12, Worse</b>More redness after a strong product.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../assets/face-cold.jpg" alt="Photo worse than the skin feels">
+        <figcaption><b>Photo worse than the skin feels</b>Red from the cold outside. The chat offers a retake.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="../assets/face-warm.jpg" alt="Poor light">
+        <figcaption><b>Poor light</b>Dim, warm evening light. The light check suggests a new photo.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<script>
+  // Each colour's value, read from styles.css so the page always matches the prototype (Pascaud's from .brand).
+  document.querySelectorAll('[data-var]').forEach((e) => { e.textContent = getComputedStyle(e).getPropertyValue(e.dataset.var).trim().replace(/^#\w+/, (h) => h.toUpperCase()); });
+</script>
+</body>
+</html>

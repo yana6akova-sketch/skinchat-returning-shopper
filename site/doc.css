@@ -1,0 +1,171 @@
+/* The documents: rationale, working with Claude and the prompts. Same tokens as the prototype (styles.css) and the overview (hub.css).
+   Sizes are in rem, so print scales the whole sheet with one number: html { font-size } in @media print. */
+:root {
+  --ink: #1B1F26;
+  --muted: rgba(27, 31, 38, .7);
+  --faint: rgba(27, 31, 38, .45);
+  --line: rgba(27, 31, 38, .1);
+  --soft: rgba(27, 31, 38, .06);
+  --widget: #F5F7FE;
+  --bg: #EEF0F4;
+  --black: #010101;
+  --better: #13774A; --better-soft: #E3F3EA;
+  --steady: #5F6267; --steady-soft: #EFEFF0;
+  --lower: #9A5A00; --lower-soft: #FBEED6;
+}
+/* Static Inter for print, so the PDF embeds real TrueType fonts. Downloaded only when printing. */
+@font-face { font-family: "Inter Print"; src: url(assets/fonts/Inter-Regular.ttf) format("truetype"); font-weight: 400; }
+@font-face { font-family: "Inter Print"; src: url(assets/fonts/Inter-Medium.ttf) format("truetype"); font-weight: 500; }
+@font-face { font-family: "Inter Print"; src: url(assets/fonts/Inter-SemiBold.ttf) format("truetype"); font-weight: 600; }
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+
+/* Back: a round button (screen only). Left of the sheet on wide screens, above it on narrow ones. */
+.doc-nav { max-width: 880px; margin: 0 auto; padding: 16px 16px 0; }
+.back { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(27, 31, 38, .06); transition: background .15s; }
+.back:hover { background: var(--widget); }
+.back svg { width: 20px; height: 20px; }
+@media (min-width: 1048px) {
+  .doc-nav { position: fixed; z-index: 5; top: 24px; left: calc(50% - 440px - 60px); max-width: none; margin: 0; padding: 0; }
+}
+
+/* The sheet */
+.sheet { max-width: 880px; margin: 24px auto 64px; padding: 44px 56px 48px; background: #fff; border-radius: 24px; font-size: .9375rem; line-height: 1.55; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.sheet-head img { height: 1rem; width: auto; display: block; }
+.sheet-head p { margin: 0; font-size: .8125rem; color: var(--muted); text-align: right; }
+.sheet-head a { text-decoration: none; }
+.sheet h1 { margin: 1.6rem 0 .5rem; font-size: 2.125rem; line-height: 1.12; letter-spacing: -.025em; font-weight: 600; }
+.lede { margin: 0; max-width: 40em; font-size: 1.125rem; line-height: 1.45; letter-spacing: -.005em; }
+.sheet p { margin: 0 0 .6em; }
+.sheet b, .sheet strong { font-weight: 600; }
+.note { color: var(--muted); }
+
+.sheet h2 { margin: 2rem 0 .75rem; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.01em; font-weight: 600; }
+.sheet h3 { margin: 0 0 .3rem; font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; }
+
+/* Main path: one row of steps */
+/* The return path as a stepper: a ring per step in Skin.Chat blue, joined by a line, the label under it. No numbers. */
+.flow { --step: #3964D2; --node: .8rem; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin: .2rem 0 1.1rem; padding: 0; }
+.flow li { position: relative; padding: calc(var(--node) + .55rem) .8rem 0 0; font-size: .78rem; line-height: 1.32; color: var(--muted); }
+.flow li b { display: block; margin-bottom: .1rem; color: var(--ink); font-size: .8125rem; font-weight: 600; }
+.flow li::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: var(--node); height: var(--node); border: 2px solid var(--step); border-radius: 50%; background: #fff; }
+.flow li:first-child::before { background: var(--step); }
+.flow li:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--node) / 2 - 1px); left: calc(var(--node) + .3rem); right: .3rem; height: 2px; border-radius: 1px; background: rgba(57, 100, 210, .25); }
+
+/* Label + text rows */
+.rows { display: grid; grid-template-columns: 9rem 1fr; margin: 0; }
+.rows dt, .rows dd { margin: 0; padding: .55rem 0; border-top: 1px solid var(--line); }
+.rows dt { padding-right: 1rem; font-weight: 600; }
+.rows dt:first-of-type, .rows dt:first-of-type + dd { border-top: 0; padding-top: 0; }
+
+/* Reasons table */
+.reasons { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 0 .7rem; }
+.reasons th { padding: 0 .75rem .4rem; text-align: left; font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.reasons td { padding: .5rem .75rem; vertical-align: top; border-top: 1px solid var(--line); }
+.reasons td:first-child { width: 30%; font-weight: 500; }
+.reasons tr.main td { background: var(--widget); border-top-color: transparent; }
+.reasons tr.main td:first-child { border-radius: .75rem 0 0 .75rem; font-weight: 600; }
+.reasons tr.main td:last-child { border-radius: 0 .75rem .75rem 0; }
+.reasons tr.main + tr td { border-top-color: transparent; }
+.src { margin-top: -.2rem; font-size: .8125rem; color: var(--muted); }
+.src a { color: var(--ink); }
+.tag { display: inline-block; margin-right: .4rem; padding: .1rem .5rem; border-radius: 999px; background: var(--black); color: #fff; font-size: .6875rem; font-weight: 600; font-style: normal; line-height: 1.45; vertical-align: .08em; white-space: nowrap; }
+
+/* Better / Steady / Worse */
+.outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .1rem 0 .2rem; }
+.oc { padding: .7rem .85rem .75rem; border-radius: .9rem; background: var(--widget); font-size: .8125rem; line-height: 1.42; }
+.oc .lab { display: inline-block; margin-bottom: .3rem; padding: .1rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.oc.better .lab { background: var(--better-soft); color: var(--better); }
+.oc.steady .lab { background: var(--steady-soft); color: var(--steady); }
+.oc.worse .lab { background: var(--lower-soft); color: var(--lower); }
+.oc p { margin: 0; }
+.outcomes + .rows { margin-top: .5rem; }
+
+/* Cards in a row */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.card { padding: .85rem 1rem .9rem; border-radius: 1rem; background: var(--widget); }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.card ul { margin: 0; padding-left: 1.05rem; }
+.card li { margin-bottom: .15rem; }
+.kicker { display: block; margin-bottom: .3rem; font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.metric { font-size: 1rem; line-height: 1.38; font-weight: 600; letter-spacing: -.005em; }
+
+.foot { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+.foot p { margin: 0 0 .4rem; }
+.foot b { color: var(--ink); }
+.foot a { color: var(--ink); }
+.print { display: none; }
+.todo { padding: .05rem .3rem; border-radius: .3rem; background: #FFF4C2; color: #6B5300; }
+
+/* Heading + text rows in the working-with-Claude page */
+.items { display: grid; grid-template-columns: 10.5rem 1fr; margin: 0; }
+.items h3, .items p { margin: 0; padding: .45rem 0; border-top: 1px solid var(--line); }
+.items h3 { padding-right: 1rem; font-size: inherit; line-height: inherit; }
+.items h3:first-child, .items h3:first-child + p { border-top: 0; padding-top: 0; }
+.sheet code { padding: .05rem .3rem; border-radius: .3rem; background: var(--soft); font: inherit; font-size: .92em; }
+
+/* Attachment: main prompts */
+.att-intro { color: var(--muted); }
+.prompts { columns: 2; column-gap: 2rem; margin-top: 1.2rem; }
+.pgroup { break-inside: avoid-column; margin: 0 0 1.1rem; }
+.pgroup h3 { margin-bottom: .5rem; }
+.pgroup blockquote { margin: 0 0 .4rem; padding: .5rem .75rem; border-radius: .75rem; background: var(--widget); font-size: .8125rem; line-height: 1.45; break-inside: avoid; }
+.pgroup blockquote i { font-style: normal; color: var(--faint); }
+
+@media screen and (max-width: 720px) {
+  .doc-nav { padding: 12px 12px 0; }
+  .sheet { margin-top: 12px; margin-bottom: 0; padding: 24px 18px 32px; border-radius: 20px 20px 0 0; font-size: 1rem; }
+  .sheet-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .sheet-head p { text-align: left; }
+  .sheet h1 { font-size: 1.75rem; }
+  /* Phone: the same stepper, top to bottom: rings on the left, the line between them */
+  .flow { grid-template-columns: 1fr; }
+  .flow li { padding: 0 0 1rem calc(var(--node) + .75rem); font-size: .875rem; }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li::before { top: .2rem; }
+  .flow li b { font-size: .9375rem; }
+  .flow li:not(:last-child)::after { top: calc(.5rem + var(--node)); bottom: .1rem; left: calc(var(--node) / 2 - 1px); right: auto; width: 2px; height: auto; }
+  .rows, .items { grid-template-columns: 1fr; }
+  .items p { border-top: 0; padding-top: 0; }
+  .rows dd { border-top: 0; padding-top: 0; }
+  .rows dt:first-of-type + dd { padding-top: 0; }
+  .reasons td:first-child { width: 40%; }
+  .outcomes, .two { grid-template-columns: 1fr; }
+  .prompts { columns: 1; }
+}
+
+/* Print: A4, the rationale fits one page, the notes half a page, the prompts one page */
+@page { size: A4; margin: 9mm 12mm 8mm; }
+@media print {
+  html { font-size: 11.8px; }
+  body { background: #fff; font-family: "Inter Print", Inter, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc-nav { display: none; }
+  .sheet { max-width: none; margin: 0; padding: 0; border-radius: 0; font-size: 1rem; line-height: 1.4; }
+  .screen { display: none; }
+  .print { display: block; }
+  .sheet.attach { font-size: .86rem; }
+  .sheet.attach h1 { font-size: 1.6rem; }
+  .prompts { margin-top: .8rem; column-gap: 1.5rem; }
+  .pgroup { margin-bottom: .7rem; }
+  .pgroup h3 { margin-bottom: .35rem; font-size: .86rem; }
+  .pgroup blockquote { margin-bottom: .3rem; padding: .38rem .6rem; font-size: .73rem; line-height: 1.4; }
+  .sheet-head { padding-bottom: .6rem; }
+  .sheet h1 { margin: .75rem 0 .3rem; font-size: 1.9rem; }
+  .sheet h2 { margin: .85rem 0 .4rem; }
+  .lede { max-width: none; font-size: 1.1rem; }
+  .reasons th { padding-bottom: .25rem; }
+  .reasons td { padding: .3rem .75rem; }
+  .rows dt, .rows dd, .items h3, .items p { padding: .32rem 0; }
+  .items h3:first-child, .items h3:first-child + p { padding-top: 0; }
+  .flow { margin-bottom: .6rem; }
+  .flow { margin-bottom: .7rem; }
+  .outcomes { margin: .35rem 0; }
+  .oc { padding: .55rem .75rem .6rem; }
+  .card { padding: .7rem .9rem .75rem; }
+  .foot { margin-top: 1rem; padding-top: .7rem; }
+  a { text-decoration: none; }
+  .flow li, .oc, .card, .reasons tr, .pgroup blockquote { break-inside: avoid; }
+}

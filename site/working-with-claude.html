@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EEF0F4">
+<title>Working with Claude · Skin.Chat returning shopper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="doc.css?v=15">
+</head>
+<body>
+<nav class="doc-nav">
+  <a class="back" href="index.html" aria-label="Back to the overview" title="Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 5.5L4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</nav>
+
+<main class="sheet">
+  <header class="sheet-head">
+    <img src="assets/skinchat-logo.svg" alt="Skin.Chat">
+  </header>
+
+  <h1>How I worked with Claude</h1>
+  <p class="lede">About one working day, spread over three days. Claude wrote all the code and gathered the sources. My time went into decisions, reviews and corrections.</p>
+
+  <section>
+    <h2>What I asked it to do</h2>
+    <div class="items">
+      <h3>Research</h3><p>Shopper psychology from published studies: why better skin matters to her and why she comes back.</p>
+      <h3>Build</h3><p>The prototype and the <a href="ui-kit/index.html">UI kit</a>, on Skin.Chat’s own colours, type and components.</p>
+      <h3>Test</h3><p>Every scenario to the end, in Safari, Chrome and Firefox engines, from a 320 px phone to desktop.</p>
+      <h3>Write</h3><p>First drafts of these documents, which I cut down.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I changed by hand</h2>
+    <div class="items">
+      <h3>Photos</h3><p>Claude can’t take a real selfie, so the face photos are AI-generated.</p>
+      <h3>Interface rules</h3><p>I added instructions for generating the interface: no extra details or AI slop; cards stacked vertically; one chat for every brand, only the accent colour changes to the store’s.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where Claude didn’t help</h2>
+    <div class="items">
+      <h3>Pipeline</h3><p>The logic of the work and this pipeline are mine: the steps, their order, Claude’s part in each.</p>
+      <h3>Retention mechanics</h3><p>Its own ideas were too primitive. The deep work is mine: finding mechanics with real evidence that could work, and how they act on the shopper’s psychology.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="screen"><b>Attached:</b> <a href="prompts.html">my main prompts</a> and the research in <code>research/</code> in the repo.</p>
+    <p class="print"><b>Attached:</b> my main prompts in prompts.pdf and <a href="https://skin-chat-returning-shopper.vercel.app/prompts.html">online</a>; the research in <code>research/</code> in the repo.</p>
+  </footer>
+</main>
+</body>
+</html>
