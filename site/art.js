@@ -83,19 +83,13 @@ function productImg(p) {
   return `<img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" draggable="false">`;
 }
 
-// Score ring, as on skin.chat: the arc in the rating's colour, the score over a line over 100.
-// prev (Nov 14) shows before and now on the same arc: up to Nov 14's score in a light tint, the gain in full colour;
-// after a drop, the lost part in a light amber.
-function ring(score, { prev = null, size = 52, tone = '' } = {}) {
-  const R = 22, C = 2 * Math.PI * R, W = 4;
+// Score ring, as on Haut.AI results: a white disc, a thick arc in the rating's colour, the score over a line over 100.
+// The arc is always full colour: the change since Nov 14 is the badge next to it.
+function ring(score, { size = 60, tone = '' } = {}) {
+  const R = 21, W = 5, C = 2 * Math.PI * R;
   const col = tone ? `var(--ring-${tone})` : 'var(--blue)';
-  const seg = (a, b, stroke, op = 1) => (b > a ? `<circle cx="26" cy="26" r="${R}" fill="none" stroke="${stroke}" stroke-opacity="${op}" stroke-width="${W}" stroke-dasharray="${(C * (b - a) / 100).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-C * a / 100).toFixed(2)}" transform="rotate(-90 26 26)"/>` : '');
-  const end = (v) => { const a = (v / 100) * 2 * Math.PI - Math.PI / 2; return `<circle cx="${(26 + R * Math.cos(a)).toFixed(2)}" cy="${(26 + R * Math.sin(a)).toFixed(2)}" r="${W / 2}" fill="${col}"/>`; };
-  let arcs;
-  if (prev == null || prev === score) arcs = seg(0, score, col);
-  else if (prev < score) arcs = seg(0, prev, col, 0.3) + seg(prev, score, col);
-  else arcs = seg(score, prev, 'var(--lower)', 0.3) + seg(0, score, col);
-  return `<span class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="${R}" fill="#fff" stroke="#ECEDEF" stroke-width="${W}"/>${arcs}${score > 0 ? end(score) : ''}</svg><b class="ring-v">${score}</b><i class="ring-of">100</i></span>`;
+  const arc = score > 0 ? `<circle cx="26" cy="26" r="${R}" fill="none" stroke="${col}" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${(C * Math.min(score, 99.5) / 100).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 26 26)"/>` : '';
+  return `<span class="ring" style="width:${size}px;height:${size}px;--rv:${Math.round(size * .32)}px;--ro:${Math.round(size * .2)}px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fff"/><circle cx="26" cy="26" r="${R}" fill="none" stroke="#EDEEF0" stroke-width="${W}"/>${arc}</svg><b class="ring-v">${score}</b><i class="ring-of">100</i></span>`;
 }
 
 // Menu icons: Lucide paths (ISC), 24 grid, round caps, one stroke weight

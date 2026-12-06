@@ -34,7 +34,6 @@
   // The change as a signed number. Any plus is green; a drop is grey within photo noise, amber beyond it.
   // Rings follow: green when the score went up.
   const upTone = (c, tone = '') => (c.d > 0 ? 'great' : tone);
-  const chip = (c) => `<span class="delta ${c.d > 0 ? 'better' : c.kind === 'lower' ? 'lower' : 'steady'}">${c.d > 0 ? '+' : c.d < 0 ? '−' : ''}${Math.abs(c.d)}</span>`;
   function resolveOutcome() {
     if (S.outcome !== 'auto') return S.outcome;
     const f = S.answers.feel;
@@ -233,7 +232,7 @@
     const v = BASE[m.key], tone = TONE[label(v)];
     return `<div class="mc" data-ana="nov14" data-metric="${m.key}">
         <div class="mc-ph">${facePhoto({ zones: { [m.key]: maskLevel(v) } })}<i class="eh-tag">Nov 14</i></div>
-        <div class="mc-meta"><div class="mc-t"><b>${m.name}</b><div class="mc-tags"><span class="mc-st ${tone}">${label(v)}</span></div></div>${ring(v, { size: 52, tone })}</div>
+        <div class="mc-meta"><div class="mc-t"><b>${m.name}</b><div class="mc-tags"><span class="mc-st ${tone}">${label(v)}</span></div></div>${ring(v, { tone })}</div>
       </div>`;
   };
 
@@ -492,12 +491,9 @@
   // ---------- progress, all in the chat, in two widgets. First: the before/after photo and only the scores that need her
   // attention, each with a verdict badge. Right under it, the other scores as skin.chat's carousel of cards.
   // The timeline (when each change usually appears) comes when the shopper asks for it.
-  // Both focus areas on both layers, each in its own colour; a zone glows stronger where the score is lower.
-  // One photo with the before/after slider: Nov 14 left of the handle, today right of it.
-  const facesHTML = () => {
-    const lv = (s) => ({ redness: maskLevel(s.redness), hydration: maskLevel(s.hydration) });
-    return beforeAfter(facePhoto({ zones: lv(BASE) }), facePhoto({ zones: lv(result()), warm: S.lowMatch, state: nowState() }), 'free');
-  };
+  // One clean photo with the before/after slider, no zones: Nov 14 left of the handle, today right of it.
+  // The zones come after it, one metric per card.
+  const facesHTML = () => beforeAfter(facePhoto(), facePhoto({ warm: S.lowMatch, state: nowState() }), 'free');
   // Needs her attention: the 2 focus areas, plus any other score that dropped by more than photos usually differ.
   const attention = () => METRICS.filter((m) => m.focus || change(m.key).kind === 'lower');
   // The rest, for the carousel, from the lowest score.
@@ -523,7 +519,7 @@
         : moist === 'none' ? 'It held through cold weeks. A cream would help it rise.' : 'It held through cold, dry weeks.'];
     }
     return ['lower', 'Needs a change', red
-      ? (use === 'stopped' ? 'Not the serum, since you stopped it: cold, dry air is the likely cause.' : 'Likely cold, dry air on sensitive skin, with a new serum.')
+      ? (use === 'stopped' ? 'Likely cold, dry air, since you’ve stopped the serum.' : 'Likely cold, dry air on sensitive skin, with a new serum.')
       : moist === 'none' ? 'Cold air dries skin, and there’s no moisturizer yet.' : 'Cold, dry air pulls water out of irritated skin.'];
   }
   const TONE = { Great: 'great', Good: 'good', Average: 'average', Poor: 'poor' };
@@ -534,29 +530,26 @@
       <i class="eh-tag ba-t">Nov 14</i><i class="eh-tag ba-t now">Today</i>
       <span class="ba-h" role="slider" tabindex="0" aria-label="Compare Nov 14 with today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>${ICON.baHandle}</i></span>
     </div>`;
-  // One card per metric: the before/after photo with that metric's zone, the rating or verdict, the change, and the score ring (light up to Nov 14, full colour for the gain).
-  // single: today's photo alone (the analysis page picks the date above the cards instead of a slider).
-  function scoreCard(m, single = false) {
+  // One card per metric, as on skin.chat: today's photo with that metric's zone, the rating or verdict, what the score was on Nov 14, and the score ring.
+  function scoreCard(m) {
     const c = change(m.key);
     const tone = TONE[label(c.b)];
     const [cls, word, why] = m.focus ? verdict(m.key) : [tone, label(c.b), ''];
-    const lv = (score) => ({ [m.key]: maskLevel(score) });
-    const now = facePhoto({ zones: lv(c.b), warm: S.lowMatch, state: nowState() });
     return `<div class="mc" data-ana="today" data-metric="${m.key}">
-      <div class="mc-ph">${single ? `${now}<i class="eh-tag">Today</i>` : beforeAfter(facePhoto({ zones: lv(c.a) }), now)}</div>
+      <div class="mc-ph">${facePhoto({ zones: { [m.key]: maskLevel(c.b) }, warm: S.lowMatch, state: nowState() })}</div>
       <div class="mc-meta">
-        <div class="mc-t"><b>${m.name}</b><div class="mc-tags"><span class="mc-st ${cls}">${word}</span>${chip(c)}</div></div>
-        ${ring(c.b, { prev: c.a, size: 52, tone: upTone(c, tone) })}
+        <div class="mc-t"><b>${m.name}</b><div class="mc-tags"><span class="mc-st ${m.focus ? 'verdict' : cls}">${word}</span><span class="mc-st steady">Was ${c.a}</span></div></div>
+        ${ring(c.b, { tone: upTone(c, tone) })}
       </div>
       ${why ? `<p class="mc-why">${why}</p>` : ''}
     </div>`;
   }
-  // First widget: the before/after photo, then each score that needs attention: ring, verdict badge, likely cause, change.
+  // First widget: the before/after photo, then each score that needs attention, as on Haut.AI results: name, verdict badge and likely cause on the left, the score ring on the right.
   function progressCard() {
     const rows = attention().map((m) => {
       const c = change(m.key);
-      const [cls, word, why] = verdict(m.key);
-      return `<div class="pg-r">${ring(c.b, { prev: c.a, size: 44, tone: upTone(c) })}<div class="pg-t"><div class="pg-n">${m.focus ? `<i class="zdot ${m.key}"></i>` : ''}${m.name}<span class="mc-st ${cls}">${word}</span></div><p class="pg-why">${why}</p></div>${chip(c)}</div>`;
+      const [, word, why] = verdict(m.key);
+      return `<div class="pg-r"><div class="pg-t"><b class="pg-n">${m.name}</b><span class="mc-st verdict">${word}</span><p class="pg-why">${why}</p></div>${ring(c.b, { tone: upTone(c, TONE[label(c.b)]) })}</div>`;
     }).join('');
     return `<div class="card prog" data-ana="today">
       <div class="pg-pair">${facesHTML()}<button class="pg-zoom" data-zoom>Close-up</button></div>
@@ -625,8 +618,8 @@
   });
 
   // ---------- the full analysis, as on skin.chat: from the result widget, a score card, Skin Portrait or a photo on the plan.
-  // The photo first (Nov 14 against today, a before/after slider). Under it every skin check by date: today is marked
-  // "Today", the next ones are locked, and each check's photo and scores stay here. Then, for the chosen check:
+  // The photo first (Nov 14 against today, a before/after slider). Under it every skin check by date in a segmented picker:
+  // the next ones are greyed out, and each check's photo and scores stay here. Then, for the chosen check:
   // skin type and ages, the areas that look great and need care, a card per score with its photo,
   // the chosen score's details (as skin.chat's metric page), and when to expect change.
   const hasToday = () => S.attempt > 0 && !!S.out;
@@ -640,11 +633,11 @@
     // The main photo is the skin as it is, no zone colours: the cards below show each score's zones.
     const layer = (isNow) => facePhoto(isNow ? { map: false, warm: S.lowMatch, state: nowState() } : { map: false });
     const photo = () => (today ? beforeAfter(layer(false), layer(true), 'free') : `${layer(false)}<i class="eh-tag">Nov 14</i>`);
-    // Every skin check of the plan. Done ones open their analysis; the rest are locked until their date.
-    const dates = () => `<div class="pl-pills an-dates" translate="no">${planChecks().map((c, i) => {
+    // Every skin check of the plan as a classic segmented picker. Done ones open their analysis; the rest are greyed out until their date.
+    const dates = () => `<div class="an-dates" role="group" aria-label="Skin check date" translate="no">${planChecks().map((c, i) => {
       const k = i === 0 ? 'nov14' : i === 1 && today ? 'today' : '';
-      return k ? `<button class="pl-pill${k === when ? ' now' : ''}" data-when="${k}" aria-pressed="${k === when}"><em>${k === 'today' ? 'Today' : c.mon}</em><b>${c.day}</b></button>`
-        : `<span class="pl-pill off"${i > 1 ? ` aria-label="${c.date}, ${c.paused ? 'paused' : 'locked'}"` : ''}><em>${c.mon}</em><b>${i > 1 ? (c.paused ? ICON.pause : ICON.lock) : c.day}</b></span>`;
+      return k ? `<button class="an-seg${k === when ? ' now' : ''}" data-when="${k}" aria-pressed="${k === when}">${c.mon} ${c.day}</button>`
+        : `<span class="an-seg off" aria-disabled="true">${c.mon} ${c.day}</span>`;
     }).join('')}</div>`;
     const split = () => (now() ? { care: attention(), cards: [...attention(), ...others()] } : (() => { const f = firstSplit(); return { care: f.care, cards: [...f.care, ...f.goodByScore] }; })());
     const detail = () => {
@@ -669,7 +662,7 @@
           <h3 class="an-h">Your skin has its highs — and some needs</h3>
           ${areasHTML(METRICS.filter((m) => !care.includes(m)), care)}</div>
         ${dates()}
-        <div class="card pg-more an-cards"><div class="pg-car">${cards.map((m) => (now() ? scoreCard(m, true) : firstCard(m))).join('')}</div></div>
+        <div class="card pg-more an-cards"><div class="pg-car">${cards.map((m) => (now() ? scoreCard(m) : firstCard(m))).join('')}</div></div>
         <div class="an-det" id="anDet">${detail()}</div>
         ${timelineCard(today && !S.redFlag)}`;
     };
@@ -860,6 +853,10 @@
 
   // After the scores the chat goes one step at a time: the shopper asks for the next part with a quick reply.
   const NEXT_Q = { label: 'What should I do now?', value: 'next' };
+  // A second quick reply after the scores when the result is fine but a few scores are a point or two lower: a minus worries people, the answer calms her down.
+  // Not after a worse result: there the drop is real and the chat already says why.
+  const DROP_Q = { label: 'Why did some scores drop?', value: 'drop' };
+  const DROP_A = 'Nothing to worry about. Scores move by a few points from photo to photo with the light, the time of day, even how you slept. A small minus is that, not your skin getting worse. If something really changes, I’ll tell you.';
   async function results(c) {
     const sum = await c.ai(summaryText());
     await c.block(progressCard());
@@ -870,7 +867,12 @@
       await c.ai(`Your other ${others().length} scores, from the lowest. None of them needs attention right now.`);
       await c.block(moreCard());
     }
-    c.user((await c.choose([NEXT_Q])).label);
+    const q = await c.choose(S.out === 'worse' ? [NEXT_Q] : [NEXT_Q, DROP_Q]);
+    c.user(q.label);
+    if (q.value === 'drop') {
+      await c.ai(DROP_A);
+      c.user((await c.choose([NEXT_Q])).label);
+    }
     await nextSteps(c);
   }
 
@@ -927,7 +929,8 @@
       </div>`);
       await c.ai(`${a.moist === 'none' ? 'You don’t need anything from our shop: a simple pharmacy cream is enough.' : 'You don’t need to buy anything.'} When your skin is calm, we’ll bring the serum back step by step.`);
       await c.block(`<div class="card safety">${ICON.shield}<span><b>When to pay attention</b>If redness burns, spreads, or doesn’t calm down within 2 weeks, a dermatologist or a pharmacist can help you understand the cause.</span></div>`);
-      await shareReaction(c);
+      // Only a reaction while using the serum goes to the brand: if she had stopped it, the cause is the weather, not the product.
+      if (a.use !== 'stopped') await shareReaction(c);
     }
     const w = await c.choose([{ label: S.out === 'worse' ? 'When should I check again?' : 'When will I see more change?', value: 'when' }]);
     c.user(w.label);
