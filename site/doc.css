@@ -56,7 +56,7 @@ a { color: inherit; }
 .flow li:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--node) / 2 - 1px); left: calc(var(--node) + .3rem); right: .3rem; height: 2px; border-radius: 1px; background: rgba(57, 100, 210, .25); }
 
 /* Label + text rows */
-.rows { display: grid; grid-template-columns: 9rem 1fr; margin: 0; }
+.rows { display: grid; grid-template-columns: 10.5rem 1fr; margin: 0; }
 .rows dt, .rows dd { margin: 0; padding: .55rem 0; border-top: 1px solid var(--line); }
 .rows dt { padding-right: 1rem; font-weight: 600; }
 .rows dt:first-of-type, .rows dt:first-of-type + dd { border-top: 0; padding-top: 0; }

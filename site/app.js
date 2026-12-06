@@ -498,14 +498,14 @@
   // The rest, for the carousel, from the lowest score.
   const others = () => METRICS.filter((m) => !attention().includes(m)).sort((x, y) => result()[x.key] - result()[y.key]);
   // Each focus area gets a verdict and its likely cause: what in her routine, or the weather, moved it.
-  // Working, Too early to tell or Needs a change. A photo that disagrees with how the skin feels is To recheck.
+  // Better, Steady or Worse, the same words as the result in the plan. A photo that disagrees with how the skin feels is To recheck.
   function verdict(key) {
-    if (!METRICS.find((m) => m.key === key).focus) return ['lower', 'Worth watching', 'Lower than on Nov 14, more than photos usually differ.'];
+    if (!METRICS.find((m) => m.key === key).focus) return ['lower', 'Worse', 'Lower than on Nov 14, more than photos usually differ.'];
     const { use, moist } = S.answers;
     const red = key === 'redness';
     if (S.mismatch) return ['new', 'To recheck', red ? 'Your skin feels fine, so the photo may be off.' : 'One photo isn’t enough to tell.'];
     if (S.out === 'better') {
-      return ['better', 'Working', red
+      return ['better', 'Better', red
         ? { daily: `Likely the ${P.serum.name}, which you used almost every day.`,
           few: `Likely the ${P.serum.name}, even a few times a week.`,
           stopped: 'Calmer even without the serum: likely your gentle routine.' }[use]
@@ -513,11 +513,11 @@
         : `Likely gentle cleansing with the ${P.cleanser.name}, and ${moist === 'bought' ? `the ${P.cream.name}` : 'your cream'}.`];
     }
     if (S.out === 'steady') {
-      return ['steady', 'Too early to tell', red
+      return ['steady', 'Steady', red
         ? (use === 'stopped' ? 'The serum needs regular use to calm redness.' : 'Redness needs 4–8 weeks to change, and this is week 4.')
         : moist === 'none' ? 'It held through cold weeks. A cream would help it rise.' : 'It held through cold, dry weeks.'];
     }
-    return ['lower', 'Needs a change', red
+    return ['lower', 'Worse', red
       ? (use === 'stopped' ? 'Likely cold, dry air, since you’ve stopped the serum.' : 'Likely cold, dry air on sensitive skin, with a new serum.')
       : moist === 'none' ? 'Cold air dries skin, and there’s no moisturizer yet.' : 'Cold, dry air pulls water out of irritated skin.'];
   }
@@ -560,6 +560,7 @@
   const moreCard = () => `<div class="card pg-more"><div class="pg-car">${others().map(scoreCard).join('')}</div></div>`;
   const TL_WEEKS = 12;
   // Grey track: the skin is changing but it doesn't show yet; the tinted bar: the change becomes visible. A two-dot key under the axis says so.
+  // When the next check is close to today (a worse result, a reaction), the two date labels sit on either side of their lines instead of centred, so they never collide on a narrow phone.
   // withNext: mark the next skin check and explain it. Off before today's check-in, and while a reaction pauses the plan.
   function timelineCard(withNext = true) {
     const k = withNext ? nextKey() : null;
@@ -567,7 +568,7 @@
     const pct = (w) => `${(w / TL_WEEKS * 100).toFixed(1)}%`;
     return `<div class="card tl">
       <div class="pg-h first">When to expect change</div>
-      <div class="tl-rows">
+      <div class="tl-rows${nextWeek && nextWeek - 4 <= 2 ? ' close' : ''}">
         ${TIMELINE.map((t) => `<div class="tl-row"><div class="tl-l"><b>${t.name}</b><span>from week ${t.from}</span></div><div class="tl-track"><i style="left:${pct(t.from)};width:${pct(TL_WEEKS - t.from)}"></i></div></div>`).join('')}
         <span class="tl-mark now" style="left:${pct(4)}"><em>Today</em></span>
         ${n && nextWeek ? `<span class="tl-mark next" style="left:${pct(nextWeek)}"><em>${n.short}</em></span>` : ''}
