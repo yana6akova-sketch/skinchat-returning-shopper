@@ -308,7 +308,6 @@
       // Every result card opens the full analysis (buttons and the before/after handle keep their own action).
       const ana = e.target.closest('[data-ana]');
       if (ana && !e.target.closest('button, .ba-h') && Date.now() - baLast > 400) openAnalysis(ana.dataset.metric || null);
-      if (e.target.closest('[data-mem]')) toast('Edit what the assistant remembers: skin type, goals, routine.');
     });
     flowCheckin(c).catch(swallow);
   }
@@ -467,7 +466,7 @@
   function memoryCard() {
     const row = (kind, status, ok) => `<div class="mr"><span class="mr-art">${productImg(P[kind])}</span><span class="mr-n">${P[kind].name}</span><span class="tag${ok ? ' ok' : ''}">${ok ? ICON.check : ''}${status}</span></div>`;
     return `<div class="card mem">
-      <div class="card-h"><b>What I remember</b><button class="pill" data-mem="edit">${ICON.edit}Edit</button></div>
+      <div class="card-h"><b>What I remember</b></div>
       <div class="mem-rows">
         <div><span>Skin type</span><b>Combination</b></div>
         <div><span>Skin note</span><b>Sensitive</b></div>
@@ -559,13 +558,8 @@
   }
   // Second widget: the other scores as a carousel.
   const moreCard = () => `<div class="card pg-more"><div class="pg-car">${others().map(scoreCard).join('')}</div></div>`;
-  const TL_NOTE = {
-    better: 'Hydration usually moves first, and yours did. Redness shows from week 4 and keeps improving.',
-    steady: 'Hydration usually moves first, and redness needs 4–8 weeks. Jan 9 is a fair next look.',
-    worse: 'A dip like this comes from cold air or irritation, not from the timeline. That’s why I’d check sooner.',
-    mismatch: 'One photo can show more redness than your skin really has. An extra check shows whether the change is real.',
-  };
   const TL_WEEKS = 12;
+  // Grey track: the skin is changing but it doesn't show yet; the tinted bar: the change becomes visible. A two-dot key under the axis says so.
   // withNext: mark the next skin check and explain it. Off before today's check-in, and while a reaction pauses the plan.
   function timelineCard(withNext = true) {
     const k = withNext ? nextKey() : null;
@@ -579,7 +573,7 @@
         ${n && nextWeek ? `<span class="tl-mark next" style="left:${pct(nextWeek)}"><em>${n.short}</em></span>` : ''}
       </div>
       <div class="tl-axis">${[0, 4, 8, 12].map((w) => `<span style="left:${pct(w)}">${w === 12 ? '12 weeks' : w}</span>`).join('')}</div>
-      ${n && TL_NOTE[k] ? `<p class="tl-note">${TL_NOTE[k]}</p>` : ''}
+      <div class="tl-key"><span><i class="hidden"></i>Not visible yet</span><span><i class="seen"></i>Visible change</span></div>
     </div>`;
   }
 

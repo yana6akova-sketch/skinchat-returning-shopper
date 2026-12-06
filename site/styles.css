@@ -206,7 +206,6 @@ svg { display: block; }
 .card.used { opacity: .55; }
 .card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .card-h b { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
-.card-h .pill { height: 30px; font-size: 13px; padding: 0 12px; }
 .preq { padding: 16px 14px 6px; }
 .preq .pr-tips { margin: 0 2px 14px; }
 .pr-tips { list-style: none; display: grid; gap: 7px; font-size: 14px; }
@@ -469,7 +468,11 @@ svg { display: block; }
 .tl-axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .tl-axis span:first-child { transform: none; }
 .tl-axis span:last-child { transform: translateX(-100%); }
-.tl-note { margin-top: 10px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.tl-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.tl-key span { display: inline-flex; align-items: center; gap: 6px; }
+.tl-key i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.tl-key i.hidden { background: var(--soft); box-shadow: inset 0 0 0 1px rgba(27, 31, 38, .22); }
+.tl-key i.seen { background: rgb(var(--bar)); }
 .tl-l b, .tl-l span { position: relative; z-index: 1; background: var(--widget); padding-right: 3px; }
 .tl-l span { padding: 0 0 0 3px; }
 
@@ -737,11 +740,11 @@ button.pl-ph { display: block; padding: 0; cursor: pointer; }
 .pl-card { width: fit-content; max-width: 100%; }
 .pl-card .pl-pill { flex: 0 1 auto; width: 58px; }
 /* Analysis page: every skin check by date, then the chosen check's analysis */
-/* Skin check dates: a classic segmented picker */
-.an-dates { display: flex; margin: 22px 0 0; padding: 3px; border-radius: 12px; background: rgba(27, 31, 38, .06); }
-.an-seg { flex: 1 1 0; height: 34px; display: grid; place-items: center; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink); white-space: nowrap; }
-.an-seg.now { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .04); }
-.an-seg.off { color: var(--faint); }
+/* Skin check dates: a classic segmented picker in the brand's colours */
+.an-dates { display: flex; margin: 22px 0 0; padding: 3px; border-radius: 12px; background: var(--blue-soft); }
+.an-seg { flex: 1 1 0; height: 34px; display: grid; place-items: center; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--blue); white-space: nowrap; }
+.an-seg.now { background: var(--black); color: #fff; box-shadow: 0 1px 3px rgba(var(--acc), .25); }
+.an-seg.off { color: rgba(var(--acc), .38); }
 button.an-seg { cursor: pointer; }
 .an-cards .mc-ph .eh-tag { display: none; }  /* the picker above already says which date */
 .an-sum { display: grid; gap: 14px; margin-top: 16px; }
