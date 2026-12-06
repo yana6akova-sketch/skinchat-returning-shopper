@@ -459,7 +459,8 @@ svg { display: block; }
 .tl-l span { color: var(--muted); font-size: 12.5px; }
 .tl-track { position: relative; height: 8px; border-radius: 4px; background: var(--soft); }
 /* Skin.Chat blue for every brand, like the orb. Faint where change starts, strong where it is clearly visible. */
-.tl-track i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(to right, rgba(var(--bar), .18), rgb(var(--bar))); }
+/* From almost transparent at the week a change starts to full colour where the change is clearly visible */
+.tl-track i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(to right, rgba(var(--bar), .08), rgba(var(--bar), .34) 35%, rgba(var(--bar), .65) 70%, rgb(var(--bar))); }
 .tl-mark { position: absolute; top: 0; bottom: -4px; width: 1.5px; margin-left: -.75px; background: repeating-linear-gradient(to bottom, var(--blue) 0 4px, transparent 4px 7px); }
 .tl-mark em { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11.5px; font-weight: 500; white-space: nowrap; background: var(--widget); padding: 0 4px; }
 .tl-mark.next em { color: var(--blue); }
