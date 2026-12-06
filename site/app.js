@@ -862,6 +862,7 @@
       await c.ai(`Your other ${others().length} scores, from the lowest. None of them needs attention right now.`);
       await c.block(moreCard());
     }
+    if (S.out === 'steady') await stillEarly(c);
     const q = await c.choose(S.out === 'worse' ? [NEXT_Q] : [NEXT_Q, DROP_Q]);
     c.user(q.label);
     if (q.value === 'drop') {
@@ -869,6 +870,14 @@
       c.user((await c.choose([NEXT_Q])).label);
     }
     await nextSteps(c);
+  }
+
+  // No visible change can read as "it doesn't work". Right after a steady result the chat says it's still early,
+  // shows when each area usually changes and asks her to keep going, before any quick reply.
+  async function stillEarly(c) {
+    await c.ai('It’s still early for a visible change: skin renews about every 4 weeks, and redness usually starts to show between weeks 4 and 8.');
+    await c.block(timelineCard());
+    if (S.answers.use !== 'stopped') await c.ai('The most important thing now is to keep going, so the change has time to show.');
   }
 
   // ---------- next step + next check-in
@@ -926,6 +935,12 @@
       await c.block(`<div class="card safety">${ICON.shield}<span><b>When to pay attention</b>If redness burns, spreads, or doesn’t calm down within 2 weeks, a dermatologist or a pharmacist can help you understand the cause.</span></div>`);
       // Only a reaction while using the serum goes to the brand: if she had stopped it, the cause is the weather, not the product.
       if (a.use !== 'stopped') await shareReaction(c);
+    }
+    if (S.out === 'steady') {
+      // The chart already came with the result, so the chat goes straight to the date.
+      c.user((await c.choose([{ label: 'When is my next check-in?', value: 'when' }])).label);
+      await schedule(c);
+      return;
     }
     const w = await c.choose([{ label: S.out === 'worse' ? 'When should I check again?' : 'When will I see more change?', value: 'when' }]);
     c.user(w.label);
